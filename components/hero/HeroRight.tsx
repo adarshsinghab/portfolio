@@ -1,81 +1,87 @@
 "use client";
 
-import { motion } from "framer-motion";
+const tags = [
+"UI/UX",
+"Motion",
+"React",
+"Creative",
+];
 
-export default function HeroRight() {
+export default function HeroRight(){
 
 return(
 
-<motion.div
-initial={{
-opacity:0,
-x:80
-}}
-animate={{
-opacity:1,
-x:0
-}}
-transition={{
-duration:1.5,
-delay:.7,
-ease:[0.22,1,0.36,1]
-}}
+<div
 className="
-space-y-6
-lg:text-right
-max-w-[430px]
-lg:ml-auto
+space-y-10
+
+max-w-[400px]
 "
 >
 
-<motion.p
-initial={{
-opacity:0,
-y:30
-}}
-animate={{
-opacity:1,
-y:0
-}}
-transition={{
-delay:.9,
-duration:1
-}}
+<p
 className="
-text-white/80
-leading-relaxed
-text-base
-md:text-lg
+text-white/64
+
+leading-[1.9]
+text-[17px]
 "
 >
 
-Building cinematic digital experiences with modern interaction and immersive design.
+Building immersive products with interaction systems, cinematic motion and premium digital experiences.
 
-</motion.p>
+</p>
 
-<motion.p
-initial={{
-opacity:0
-}}
-animate={{
-opacity:1
-}}
-transition={{
-delay:1.2
-}}
+<div
 className="
+flex
+flex-wrap
+gap-3
+"
+>
+
+{
+
+tags.map((item)=>(
+
+<div
+
+key={item}
+
+className="
+px-4
+py-2
+
+rounded-full
+
+border
+border-white/[0.08]
+
+bg-white/[0.04]
+
+backdrop-blur-xl
+
+text-[10px]
+
 uppercase
-tracking-[0.3em]
-text-white/40
-text-sm
+tracking-[0.32em]
+
+text-white/55
 "
+
 >
 
-UI / MOTION / DEVELOPMENT
+{item}
 
-</motion.p>
+</div>
 
-</motion.div>
+))
+
+}
+
+</div>
+
+</div>
 
 )
 

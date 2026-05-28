@@ -1,12 +1,211 @@
 @import "tailwindcss";
 
-html,
-body {
-  background: #000;
-  overflow-x: hidden;
+html {
   scroll-behavior: smooth;
 }
 
+html,
 body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  min-height: 100%;
+
+  background: #000;
+  color: #fff;
+
+  overflow-x: hidden;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  cursor: none;
+
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  text-rendering: optimizeLegibility;
+}
+
+/* remove blue tap highlight */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  cursor: none !important;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* body selection */
+
+::selection {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+}
+
+/* smooth scrollbar */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* images */
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* cinematic glow utility */
+
+.cinematic-glow {
+  box-shadow:
+    0 0 120px rgba(255,255,255,0.08),
+    0 0 240px rgba(255,255,255,0.03);
+}
+
+/* animated gradient */
+
+.animated-gradient {
+  background-size: 300% 300%;
+
+  animation:
+    gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+
+}
+
+/* floating animation */
+
+.float-slow {
+  animation:
+    floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+
+}
+
+/* cinematic blur */
+
+.blur-backdrop {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* premium border */
+
+.glass-border {
+  border:
+    1px solid rgba(255,255,255,0.08);
+}
+
+/* subtle star twinkle */
+
+.star {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.9);
+
+  animation:
+    twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+  0% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+}
+
+/* smooth transforms */
+
+.motion-safe {
+  will-change:
+    transform,
+    opacity;
+}
+
+/* cinematic shadows */
+
+.deep-shadow {
+  box-shadow:
+    0 40px 120px rgba(0,0,0,.65),
+    0 80px 240px rgba(0,0,0,.45);
+}
+
+/* premium radial overlay */
+
+.radial-mask {
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 0%,
+      rgba(0,0,0,.25) 60%,
+      rgba(0,0,0,.7) 100%
+    );
 }

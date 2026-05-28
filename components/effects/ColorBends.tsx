@@ -1,173 +1,64 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-const greetings = [
-    "Hello",
-  "Hola",
-  "Namaste",
-  "Bonjour",
-  "Ciao",
-  "Привет",
-  "こんにちは",
-  "안녕하세요",
-  "ꯍꯦꯜꯂꯣ",
-  "Jai Shree Ram",
-  "Olá",
-  "Merhaba",
-  "Xin chào",
-];
-
-type Props = {
-  onComplete: () => void;
-};
-
-const HOLD_TIME = 520;
-
-export default function IntroLoader({
-  onComplete,
-}: Props) {
-  const [index, setIndex] = useState(0);
-  const [openDoor, setOpenDoor] = useState(false);
-
-  const completedRef = useRef(false);
+export default function ColorBends() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const isLast = index === greetings.length - 1;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-    const timer = setTimeout(() => {
-      if (isLast) {
-        setTimeout(() => {
-          setOpenDoor(true);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-          setTimeout(() => {
-            if (!completedRef.current) {
-              completedRef.current = true;
-              onComplete();
-            }
-          }, 1400);
-        }, 700);
-      } else {
-        setIndex((prev) => prev + 1);
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    let time = 0;
+
+    const draw = () => {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        const radius = 200 + Math.sin(time * 0.001 + i) * 100;
+        const x = cx + Math.cos(time * 0.0005 + i * 2) * 150;
+        const y = cy + Math.sin(time * 0.0006 + i * 2) * 150;
+
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        gradient.addColorStop(0, `rgba(${100 + i * 50}, ${50 + i * 80}, 255, 0.15)`);
+        gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+        ctx.fillStyle = gradient;
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
       }
-    }, HOLD_TIME);
 
-    return () => clearTimeout(timer);
-  }, [index,onComplete]);
+      time += 16;
+      requestAnimationFrame(draw);
+    };
+
+    draw();
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black overflow-hidden">
-
-      <AnimatePresence mode="wait">
-        {!openDoor && (
-          <motion.h1
-            key={index}
-            initial={{
-              opacity:0,
-              y:15
-            }}
-            animate={{
-              opacity:1,
-              y:0
-            }}
-            exit={{
-              opacity:0,
-              y:-15
-            }}
-            transition={{
-              duration:.25
-            }}
-            className="
-              absolute
-              left-1/2
-              top-1/2
-              -translate-x-1/2
-              -translate-y-1/2
-              text-white
-              text-5xl
-              md:text-7xl
-              lg:text-8xl
-              font-semibold
-            "
-          >
-            {greetings[index]}
-          </motion.h1>
-        )}
-      </AnimatePresence>
-
-      {openDoor && (
-        <>
-          <motion.div
-            initial={{
-              x:0
-            }}
-            animate={{
-              x:"-100%"
-            }}
-            transition={{
-              duration:1.5,
-              ease:[0.76,0,0.24,1]
-            }}
-            className="
-            absolute
-            left-0
-            top-0
-            w-1/2
-            h-full
-            bg-[#050505]
-            border-r
-            border-white/5
-          "
-          />
-
-          <motion.div
-            initial={{
-              x:0
-            }}
-            animate={{
-              x:"100%"
-            }}
-            transition={{
-              duration:1.5,
-              ease:[0.76,0,0.24,1]
-            }}
-            className="
-            absolute
-            right-0
-            top-0
-            w-1/2
-            h-full
-            bg-[#050505]
-            border-l
-            border-white/5
-          "
-          />
-
-          <motion.div
-            initial={{
-              opacity:0
-            }}
-            animate={{
-              opacity:1
-            }}
-            transition={{
-              duration:1
-            }}
-            className="
-            absolute
-            left-1/2
-            top-0
-            -translate-x-1/2
-            h-full
-            w-[2px]
-            bg-white/30
-            blur-sm
-          "
-          />
-        </>
-      )}
-
-    </div>
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none z-[-1] opacity-70"
+      style={{ mixBlendMode: "screen" }}
+    />
   );
 }
